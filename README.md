@@ -2,6 +2,8 @@
 
 기획: [docs/planning/기획안_v2.md](docs/planning/기획안_v2.md) (이전: [기획안.md](docs/planning/기획안.md)) · 작업 기준: [HANDOFF.md](HANDOFF.md)
 
+이전 제품 논의: [제품논의 핸드오프 (2026-10-31)](docs/planning/제품논의_핸드오프_2026-10-31.md)
+
 ## 시작하기
 
 ```bash
