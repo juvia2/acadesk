@@ -165,6 +165,35 @@
 - 교사가 답하면 answered, 질문자가 다시 쓰면 open. 안 읽은 수는 question_reads로
 </aside>
 
+## 학생 AI 질의응답
+
+`MVP 후반 (제안, 팀 확정 전)` · 담당: 미정
+
+<aside>
+📁
+
+- docs/design/ai-qna.md (설계 초안)
+- backend/src/acadesk/modules/questions/ (확장)
+- backend/src/acadesk/ai/ (ai_runs 재사용, task=student_qa 추가)
+- frontend/src/app/student/questions/
+</aside>
+
+<aside>
+💡 기획 요구: 학생이 언제든 학습 질문을 하면 AI가 먼저 답하고, 해결이 안 되면 교사에게 넘김
+</aside>
+
+<aside>
+➡️
+
+- 학생의 학습 질문만 대상. 스레드 상태에 ai_active 추가, 학생이 넘기면 open으로 바뀌고 교사에게 푸시
+- 정답보다 힌트·개념 설명 먼저, 확신이 낮으면 교사 이관 권유. 답변에 AI 표시
+- 메시지에 author_kind(user/ai)와 ai_run_id. AI 메시지는 author_id가 null
+- 학생 1인 하루 상한과 학원 월 상한(ai_usage_daily, 학원 설정). 넘으면 교사 이관만
+- 학부모에게 비공개, 학부모 승인 대기 학생은 사용 불가
+- 과제 풀이·교재 콘텐츠·개념별 학습 상태는 범위 밖 (확장)
+- 아직 코드에 반영하지 않음. 모의 AI 어댑터로 먼저 검증
+</aside>
+
 ## 학부모 리포트 / 학생 화면
 
 `MVP` · 담당: 미정
@@ -356,7 +385,7 @@
 </aside>
 
 <aside>
-💡 기획 요구: 월간 리포트 요약, 커뮤니티 위험 글 검토 보조, 다국어 번역
+💡 기획 요구: 월간 리포트 요약, 커뮤니티 위험 글 검토 보조, 다국어 번역 (학생 AI 질의응답은 위 별도 항목)
 </aside>
 
 <aside>
